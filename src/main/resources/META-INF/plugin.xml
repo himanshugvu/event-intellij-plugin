@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>com.orchestrator.generator</id>
+    <name>Event Adapter Project Initializer</name>
+    <vendor email="support@orchestrator.com" url="https://orchestrator.com">Orchestrator Team</vendor>
+
+    <description><![CDATA[
+    Generate Spring Boot orchestrator projects with Kafka integration and database adapters.
+    
+    Features:
+    - Generate complete Spring Boot orchestrator projects
+    - Support for MongoDB and PostgreSQL adapters
+    - Kafka consumer and producer configuration
+    - Multiple database strategies (AtomicOutbox, DualPersist, FailSafe)
+    - Custom message transformer templates
+    - Professional project structure generation
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceImplementation="com.orchestrator.generator.OrchestratorGeneratorService"/>
+        <projectConfigurable parentId="tools" instance="com.orchestrator.generator.config.OrchestratorGeneratorConfigurable"
+                            id="com.orchestrator.generator.config.OrchestratorGeneratorConfigurable"
+                            displayName="Orchestrator Generator"/>
+    </extensions>
+
+    <actions>
+        <action id="OrchestratorGenerator.GenerateProject" 
+                class="com.orchestrator.generator.action.GenerateOrchestratorProjectAction" 
+                text="Generate Event Adapter" 
+                description="Generate a new Spring Boot event adapter project">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="OrchestratorGenerator.NewProject" 
+                class="com.orchestrator.generator.action.NewOrchestratorProjectAction" 
+                text="Event Adapter Project" 
+                description="Create a new Spring Boot event adapter project">
+            <add-to-group group-id="NewProjectOrModuleGroup" anchor="first"/>
+        </action>
+    </actions>
+</idea-plugin>
+
